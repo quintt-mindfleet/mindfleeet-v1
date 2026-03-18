@@ -12,7 +12,7 @@ const variantStyles: Record<BadgeVariant, string> = {
   success: "bg-accent/10 text-accent border-accent/20",
   warning: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20",
   danger: "bg-destructive/10 text-destructive border-destructive/20",
-  info: "bg-aurora-blue/10 text-aurora-blue border-aurora-blue/20",
+  info: "bg-aurora-purple/10 text-aurora-purple border-aurora-purple/20",
   neutral: "bg-muted/30 text-muted-foreground border-border",
 };
 

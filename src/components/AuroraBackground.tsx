@@ -35,20 +35,20 @@ const AuroraBackground = () => {
       time += 0.002;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Aurora bands
+      // Aurora bands in shades of purple
       const bands = [
-        { color: "76, 201, 240", y: 0.2, amplitude: 80, speed: 1 },
-        { color: "157, 78, 221", y: 0.35, amplitude: 60, speed: 0.7 },
-        { color: "46, 196, 182", y: 0.5, amplitude: 100, speed: 1.3 },
-        { color: "247, 37, 133", y: 0.65, amplitude: 50, speed: 0.9 },
+        { color: "153, 79, 227", y: 0.2, amplitude: 80, speed: 1 },    // Primary Purple
+        { color: "181, 23, 158", y: 0.35, amplitude: 60, speed: 0.7 },   // Magenta Purple
+        { color: "114, 9, 183", y: 0.5, amplitude: 100, speed: 1.3 },   // Deep Purple
+        { color: "72, 149, 239", y: 0.65, amplitude: 50, speed: 0.9 },   // Soft Blue-Purple
       ];
 
       bands.forEach((band) => {
         const gradient = ctx.createLinearGradient(0, 0, canvas.width, 0);
         gradient.addColorStop(0, `rgba(${band.color}, 0)`);
-        gradient.addColorStop(0.3, `rgba(${band.color}, 0.06)`);
-        gradient.addColorStop(0.5, `rgba(${band.color}, 0.1)`);
-        gradient.addColorStop(0.7, `rgba(${band.color}, 0.06)`);
+        gradient.addColorStop(0.3, `rgba(${band.color}, 0.04)`);
+        gradient.addColorStop(0.5, `rgba(${band.color}, 0.07)`);
+        gradient.addColorStop(0.7, `rgba(${band.color}, 0.04)`);
         gradient.addColorStop(1, `rgba(${band.color}, 0)`);
 
         ctx.beginPath();
@@ -66,7 +66,7 @@ const AuroraBackground = () => {
       });
 
       // Grid overlay
-      ctx.strokeStyle = `rgba(76, 201, 240, ${0.03 + Math.sin(time) * 0.01})`;
+      ctx.strokeStyle = `rgba(153, 79, 227, ${0.03 + Math.sin(time) * 0.01})`;
       ctx.lineWidth = 0.5;
       const gridSize = 60;
       for (let x = 0; x < canvas.width; x += gridSize) {
@@ -93,7 +93,7 @@ const AuroraBackground = () => {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(76, 201, 240, ${p.alpha * (0.5 + Math.sin(time * 2 + p.x * 0.01) * 0.5)})`;
+        ctx.fillStyle = `rgba(153, 79, 227, ${p.alpha * (0.5 + Math.sin(time * 2 + p.x * 0.01) * 0.5)})`;
         ctx.fill();
       });
 
@@ -108,7 +108,7 @@ const AuroraBackground = () => {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(0, 245, 212, ${(1 - dist / 120) * 0.15})`;
+            ctx.strokeStyle = `rgba(114, 9, 183, ${(1 - dist / 120) * 0.12})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }

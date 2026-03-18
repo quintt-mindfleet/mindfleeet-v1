@@ -15,7 +15,7 @@ interface SignalCardProps {
 const severityStyles: Record<Severity, { border: string; icon: string; bg: string }> = {
   critical: { border: "border-destructive/30", icon: "text-destructive", bg: "bg-destructive/5" },
   warning: { border: "border-yellow-500/30", icon: "text-yellow-400", bg: "bg-yellow-500/5" },
-  info: { border: "border-aurora-blue/30", icon: "text-aurora-blue", bg: "bg-aurora-blue/5" },
+  info: { border: "border-aurora-purple/30", icon: "text-aurora-purple", bg: "bg-aurora-purple/5" },
 };
 
 const SignalCard = ({ title, description, severity, time, onAction, className }: SignalCardProps) => {
@@ -29,11 +29,11 @@ const SignalCard = ({ title, description, severity, time, onAction, className }:
             <span className="text-sm font-medium text-foreground">{title}</span>
             {time && <span className="text-[11px] text-muted-foreground shrink-0">{time}</span>}
           </div>
-          <p className="text-xs text-muted-foreground leading-relaxed">{description}</p>
+          <h3 className="text-xs tracking-wider-futuristic uppercase text-aurora-purple">{description}</h3>
           {onAction && (
             <button
               onClick={onAction}
-              className="inline-flex items-center gap-1 mt-2 text-[11px] text-aurora-blue hover:text-aurora-blue/80 transition-colors"
+              className="inline-flex items-center gap-1 mt-2 text-[11px] text-aurora-purple hover:text-aurora-purple/80 transition-colors"
             >
               View Details <ChevronRight className="w-3 h-3" />
             </button>

@@ -40,7 +40,7 @@ const DispatchPlanner = () => {
                   <div className="text-[11px] text-muted-foreground mt-0.5">{s.vehicle}</div>
                   <div className="mt-2 h-1.5 rounded-full bg-muted/30 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-accent/60"
+                      className="h-full rounded-full bg-aurora-purple/60"
                       style={{ width: `${(s.assigned / s.capacity) * 100}%` }}
                     />
                   </div>
@@ -87,14 +87,14 @@ const DispatchPlanner = () => {
                   <line key={`v${i}`} x1={i * 35} y1="0" x2={i * 35} y2="350" stroke="hsl(var(--border))" strokeWidth="0.5" />
                 ))}
                 {/* Routes */}
-                <polyline points="60,280 120,200 180,180 250,120 300,90" fill="none" stroke="hsl(var(--aurora-blue))" strokeWidth="1.5" opacity="0.6" />
-                <polyline points="80,260 140,220 200,250 260,200 320,160" fill="none" stroke="hsl(var(--aurora-teal))" strokeWidth="1.5" opacity="0.5" strokeDasharray="4,4" />
+                <polyline points="60,280 120,200 180,180 250,120 300,90" fill="none" stroke="hsl(var(--aurora-purple))" strokeWidth="1.5" opacity="0.6" />
+                <polyline points="80,260 140,220 200,250 260,200 320,160" fill="none" stroke="hsl(var(--aurora-magenta))" strokeWidth="1.5" opacity="0.5" strokeDasharray="4,4" />
                 {/* Stops */}
                 {[[60,280],[120,200],[180,180],[250,120],[300,90],[80,260],[140,220],[200,250],[260,200],[320,160]].map(([x,y], i) => (
-                  <circle key={i} cx={x} cy={y} r="4" fill="hsl(var(--aurora-accent))" opacity="0.8" />
+                  <circle key={i} cx={x} cy={y} r="4" fill="hsl(var(--aurora-magenta))" opacity="0.8" />
                 ))}
                 {/* Warehouse */}
-                <rect x="50" y="270" width="20" height="20" rx="3" fill="hsl(var(--aurora-blue))" opacity="0.3" />
+                <rect x="50" y="270" width="20" height="20" rx="3" fill="hsl(var(--aurora-purple))" opacity="0.3" />
               </svg>
               <div className="absolute bottom-3 left-3 text-[10px] text-muted-foreground/50 tracking-wider-futuristic uppercase">Route Visualization</div>
             </div>

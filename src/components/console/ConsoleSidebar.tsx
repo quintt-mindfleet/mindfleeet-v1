@@ -45,12 +45,8 @@ const ConsoleSidebar = ({ collapsed }: ConsoleSidebarProps) => {
     >
       {/* Logo */}
       <div className="h-12 flex items-center gap-2.5 px-3 border-b border-border shrink-0">
-        <div className="w-7 h-7 rounded-md bg-gradient-to-br from-aurora-blue to-aurora-teal flex items-center justify-center shrink-0">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-background">
-            <path d="M12 2L2 7l10 5 10-5-10-5z" />
-            <path d="M2 17l10 5 10-5" />
-            <path d="M2 12l10 5 10-5" />
-          </svg>
+        <div className="shrink-0 flex items-center justify-center ml-0.5">
+          <img src="/favicon.ico" alt="Logo" className="w-6 h-6 object-contain" />
         </div>
         {!collapsed && (
           <span className="text-sm font-semibold tracking-wide-futuristic text-foreground">

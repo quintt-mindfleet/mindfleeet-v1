@@ -16,9 +16,9 @@ const MFButton = ({
 }: MFButtonProps) => {
   const variants = {
     primary: cn(
-      "bg-gradient-to-r from-aurora-blue via-aurora-teal to-accent",
-      "text-background font-semibold",
-      "hover:shadow-[0_0_30px_hsl(var(--aurora-accent)/0.4)]",
+      "bg-gradient-to-r from-aurora-blue via-aurora-teal to-aurora-purple",
+      "text-primary-foreground font-semibold",
+      "hover:shadow-[0_0_30px_hsl(var(--primary)/0.4)]",
       "active:scale-[0.98]"
     ),
     secondary: cn(

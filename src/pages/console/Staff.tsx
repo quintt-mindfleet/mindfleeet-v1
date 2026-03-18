@@ -40,7 +40,7 @@ const Staff = () => {
               header: "",
               render: () => (
                 <div className="flex gap-2">
-                  <button className="text-[11px] text-aurora-blue hover:underline">Edit</button>
+                  <button className="text-[11px] text-aurora-purple hover:underline">Edit</button>
                   <button className="text-[11px] text-muted-foreground hover:text-foreground">Performance</button>
                 </div>
               ),

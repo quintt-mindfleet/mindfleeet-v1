@@ -13,35 +13,30 @@ const LoginScreen = ({ onLogin }: LoginScreenProps) => {
   const [password, setPassword] = useState("");
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div className="fixed inset-0 w-screen h-screen flex items-center justify-center overflow-hidden bg-background selection:bg-[#8B5CF6]/10 selection:text-[#8B5CF6] overscroll-none touch-none">
+      <div className="absolute inset-0 opacity-[0.015] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#8B5CF6 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
       <AuroraBackground />
 
       <div
-        className="relative z-10 w-full max-w-md px-6"
-        style={{ animation: "fade-up 0.8s ease-out" }}
+        className="relative z-10 w-full max-w-[480px] px-6"
+        style={{ animation: "fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1)" }}
       >
-        <GlassPanel variant="strong" className="p-10">
-          {/* Logo */}
-          <div className="text-center mb-10">
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-aurora-blue to-aurora-teal flex items-center justify-center">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-background">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                  <path d="M2 17l10 5 10-5" />
-                  <path d="M2 12l10 5 10-5" />
-                </svg>
-              </div>
-              <h1 className="text-2xl font-bold tracking-wide-futuristic text-foreground">
-                MindFleet
-              </h1>
+        <div className="bg-white rounded-[40px] shadow-[0_30px_100px_rgba(0,0,0,0.04),0_10px_40px_rgba(0,0,0,0.02)] border border-slate-50 p-10 md:p-14 flex flex-col items-center">
+          {/* Logo Section */}
+          <div className="mb-8 flex flex-col items-center">
+            <div className="mb-4">
+              <img src="/favicon.ico" alt="Logo" className="w-10 h-10 object-contain" />
             </div>
-            <p className="text-sm text-muted-foreground tracking-wide-futuristic uppercase">
-              Operational Intelligence for Distribution
+            <h1 className="text-[28px] md:text-[32px] font-bold tracking-tight text-[#1a1a1a]">
+              MindFleet
+            </h1>
+            <p className="text-[#64748b] text-[13px] font-bold tracking-widest uppercase mt-1">
+              Operational Intelligence
             </p>
           </div>
 
           {/* Form */}
-          <div className="space-y-5">
+          <div className="w-full max-w-sm space-y-4">
             <MFInput
               label="Email"
               type="email"
@@ -57,25 +52,24 @@ const LoginScreen = ({ onLogin }: LoginScreenProps) => {
               onChange={(e) => setPassword(e.target.value)}
             />
 
-            <MFButton
-              className="w-full mt-2"
+            <button 
               onClick={onLogin}
-              glow
+              className="w-full h-14 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-base font-bold rounded-2xl transition-all duration-300 shadow-[0_15px_30px_rgba(139,92,246,0.2)] active:scale-[0.98] mt-4"
             >
               Access MindFleet
-            </MFButton>
+            </button>
 
-            <div className="text-center">
-              <button className="text-xs text-aurora-blue/70 hover:text-aurora-blue transition-colors tracking-wide-futuristic uppercase">
+            <div className="text-center pt-2">
+              <button className="text-[11px] font-bold text-[#8B5CF6] tracking-widest uppercase hover:text-[#7C3AED] transition-all">
                 Request Access
               </button>
             </div>
 
-            <p className="text-center text-xs text-muted-foreground/60 mt-6 italic">
+            <p className="text-center text-[12px] text-slate-400 mt-8 font-medium">
               Your distribution network. Perfectly orchestrated.
             </p>
           </div>
-        </GlassPanel>
+        </div>
       </div>
     </div>
   );
